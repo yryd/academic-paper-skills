@@ -180,6 +180,14 @@ def main():
         st.paragraph_format.space_after = Pt(6)
         st.paragraph_format.line_spacing = 1.0
 
+    for name in ("CaptionedFigure", "Figure"):
+        st = style_or_none(doc, name)
+        if st is not None:
+            st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            st.paragraph_format.first_line_indent = Pt(0)
+            st.paragraph_format.space_before = Pt(6)
+            st.paragraph_format.space_after = Pt(3)
+
     # ---- 参考文献 ----
     st = style_or_none(doc, "Bibliography")
     if st is not None:

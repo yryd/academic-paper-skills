@@ -238,7 +238,27 @@ def main():
             for para in doc.paragraphs:
                 if para.style.name == "Heading 1" and para.text.strip() in ("摘要", "Abstract"):
                     para.style = doc.styles["Abstract Title"]
+            from docx.enum.table import WD_TABLE_ALIGNMENT
+            from docx.enum.text import WD_ALIGN_PARAGRAPH
+            from docx.oxml.ns import qn
+            from docx.oxml import OxmlElement
+            for para in doc.paragraphs:
+                if para._p.findall(".//" + qn("w:drawing")):
+                    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
             for tbl in doc.tables:
+                tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+                tblPr = tbl._tbl.tblPr
+                tblW = tblPr.find(qn("w:tblW"))
+                if tblW is None:
+                    tblW = OxmlElement("w:tblW")
+                    tblPr.append(tblW)
+                tblW.set(qn("w:type"), "pct")
+                tblW.set(qn("w:w"), "5000")
+                layout = tblPr.find(qn("w:tblLayout"))
+                if layout is None:
+                    layout = OxmlElement("w:tblLayout")
+                    tblPr.append(layout)
+                layout.set(qn("w:type"), "autofit")
                 for row in tbl.rows:
                     for cell in row.cells:
                         for para in cell.paragraphs:
