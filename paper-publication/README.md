@@ -47,7 +47,7 @@ build/audit.md
 | `build.py --init` | 初始化配置与 Word 样式模板 |
 | `build.py` | 拼接 sections → docx（+tex）→ 审计 |
 | `build.py --check` | 只审计，不编译 |
-| `cite_audit.py --bib --md --claims` | 书目质量、引用闭合、编号预览、claim 绑定 |
+| `cite_audit.py --bib --md --claims [--config --ast]` | 书目质量、引用闭合、编号预览、claim 绑定；`--config` 按 sections 顺序，`--ast` 只认 Pandoc AST 的 Cite |
 | `cite_audit.py --bib --lock` | 锁定 citation key，防止改稿后引用失效 |
 | `docx_audit.py build/manuscript.docx` | 图片 DPI、OMML、字体、编号、文献条数 |
 | `legacy.py run old.docx --bib refs.bib -o md` | 旧 Word 稿 → 可编译 Markdown |

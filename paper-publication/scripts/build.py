@@ -254,7 +254,7 @@ def main():
         try:
             import cite_audit
             text, code, _data = cite_audit.audit(
-                bib, md, claims if claims.exists() else None)
+                bib, md, claims if claims.exists() else None, use_ast=True)
             report.append(text)
             audit_failed = audit_failed or code != 0
         except Exception as e:

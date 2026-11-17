@@ -64,7 +64,7 @@ def numbers_in_text(path, strict=False):
     return out
 
 
-def pool_from_data(paths, dense_rows=200, dense_vals=150):
+def pool_from_data(paths, dense_rows=200, dense_vals=150, exclude=()):
     """Return list of (value, source_file, dense_flag)."""
     pool = []
     for p in paths:
@@ -77,6 +77,8 @@ def pool_from_data(paths, dense_rows=200, dense_vals=150):
                     if os.path.splitext(n)[1].lower() in EXT:
                         files.append(os.path.join(root, n))
         for fp in files:
+            if os.path.abspath(fp) in exclude:
+                continue
             low = os.path.basename(fp).lower()
             if low.startswith("manuscript") and low.endswith(".md"):
                 continue
@@ -172,7 +174,7 @@ def main():
     drafts = {os.path.abspath(f) for f in a.draft}
     data_paths = [d for d in a.data
                   if not (os.path.isfile(d) and os.path.abspath(d) in drafts)]
-    pool = pool_from_data(data_paths)
+    pool = pool_from_data(data_paths, exclude=drafts)
     if not pool:
         print("ERROR: no numeric values found in --data paths", file=sys.stderr)
         sys.exit(2)

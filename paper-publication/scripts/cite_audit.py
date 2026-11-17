@@ -63,24 +63,81 @@ def load_bib(path):
     return entries
 
 
-def load_citations(md_path):
+def _find_pandoc():
+    import os
+    import shutil
+    if os.environ.get("PANDOC") and Path(os.environ["PANDOC"]).exists():
+        return os.environ["PANDOC"]
+    w = shutil.which("pandoc")
+    if w:
+        return w
+    try:
+        import pypandoc
+        return pypandoc.get_pandoc_path()
+    except Exception:
+        return None
+
+
+def _ast_citations(path):
+    """用 Pandoc AST 取 Cite；代码块与正文中的普通 @ 不计入。"""
+    import json
+    import subprocess
+    pandoc = _find_pandoc()
+    if not pandoc:
+        return None
+    try:
+        out = subprocess.run([pandoc, str(path), "-t", "json"],
+                             capture_output=True, text=True, check=True).stdout
+        doc = json.loads(out)
+    except Exception:
+        return None
+    keys = []
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            if obj.get("t") == "Cite":
+                for c in obj.get("c", [[]])[0]:
+                    cid = c.get("citationId", "")
+                    if cid and not cid.startswith(CROSS_PREFIX):
+                        keys.append(cid)
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                walk(v)
+
+    walk(doc)
+    return keys
+
+
+def load_citations(md_path, config=None, use_ast=False):
     files = []
     p = Path(md_path)
-    if p.is_dir():
+    if config:
+        import yaml
+        cfg = yaml.safe_load(Path(config).read_text(encoding="utf-8")) or {}
+        base = Path(config).resolve().parent
+        files = [base / rel for rel in cfg.get("sections", [])]
+    elif p.is_dir():
         files = sorted(p.rglob("*.md"))
     elif p.exists():
         files = [p]
     order, per_file = [], {}
     for f in files:
-        text = f.read_text(encoding="utf-8")
-        keys = []
-        for m in CITE_RE.finditer(text):
-            k = m.group(1)
-            if k.startswith(CROSS_PREFIX) or k in ("", "figure", "table"):
-                continue
-            if re.match(r"^(fig|tbl|eq)[-:]", k):
-                continue
-            keys.append(k)
+        keys = None
+        if use_ast:
+            keys = _ast_citations(f)
+        if keys is None:
+            text = f.read_text(encoding="utf-8")
+            keys = []
+            for m in CITE_RE.finditer(text):
+                k = m.group(1)
+                if k.startswith(CROSS_PREFIX) or k in ("", "figure", "table"):
+                    continue
+                if re.match(r"^(fig|tbl|eq)[-:]", k):
+                    continue
+                keys.append(k)
+        for k in keys:
             if k not in order:
                 order.append(k)
         per_file[str(f)] = keys
@@ -106,7 +163,8 @@ def load_claim_keys(path):
     return all_keys, per_claim, []
 
 
-def audit(bib_path, md_path=None, claims=None, lock=False, quiet=False):
+def audit(bib_path, md_path=None, claims=None, lock=False, quiet=False,
+          config=None, use_ast=False):
     issues, warns = [], []
     bib_path = Path(bib_path)
     if not bib_path.exists():
@@ -155,7 +213,7 @@ def audit(bib_path, md_path=None, claims=None, lock=False, quiet=False):
             warns.append(f"新增 key（确认后运行 --lock 更新）：{new}")
 
     # 4 引用闭合
-    cited, per_file = load_citations(md_path) if md_path else ([], {})
+    cited, per_file = load_citations(md_path, config, use_ast) if md_path else ([], {})
     missing = [k for k in cited if k not in by_key]
     unused = [k for k in keys if k not in set(cited)]
     if missing:
@@ -207,9 +265,11 @@ def main():
     ap.add_argument("--md", default=None, help="Markdown 文件或目录")
     ap.add_argument("--claims", default=None, help="claim-ledger.csv")
     ap.add_argument("--lock", action="store_true")
+    ap.add_argument("--config", default=None, help="publication.yaml（按 sections 顺序）")
+    ap.add_argument("--ast", action="store_true", help="用 Pandoc AST 取引用")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    out = audit(a.bib, a.md, a.claims, a.lock)
+    out = audit(a.bib, a.md, a.claims, a.lock, config=a.config, use_ast=a.ast)
     if a.json:
         print(json.dumps(out[2], ensure_ascii=False, indent=1))
     else:
