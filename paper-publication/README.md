@@ -73,7 +73,7 @@ latex_cite_method: citeproc                        # citeproc | natbib
 ```
 
 - `citeproc`：参考文献内联进 `.tex`，与 Word 共用同一套 CSL；
-- `natbib`：输出 `\cite{}`，由模板调用 `\bibliography{}`，适合 Elsevier 等要求 BibTeX 工作流的期刊；
+- `natbib`：输出 `\citep{}` + `\bibliography{references}`（`.bib` 自动复制到 build/），适合 Elsevier 等要求 BibTeX 工作流的期刊；
 - 两者互斥，不能同时启用。
 
 编译前会校验标签：重复定义或引用了未定义的 `fig-/tbl-/eq-` 标签直接失败；pandoc 低于 3.1 报错，非 3.9 给出提示（本项目以 3.9 验证）。

@@ -225,6 +225,7 @@ def main():
         base += ["--number-sections"]
 
     outputs = cfg.get("outputs", ["docx"])
+    bib = root / cfg["bibliography"] if cfg.get("bibliography") else None
     out_docx = build / "manuscript.docx"
     if not a.check and ("docx" in outputs or a.docx_only):
         args = base + ["--citeproc", "--reference-doc", str(root / cfg.get(
@@ -237,11 +238,19 @@ def main():
         args = base + ["--standalone", "-t", "latex", "-o", str(out_tex)]
         if cfg.get("latex_cite_method", "citeproc") == "natbib":
             args += ["--natbib"]
+            if bib and bib.exists():
+                import shutil
+                shutil.copy2(bib, build / "references.bib")
+                args += ["-M", "bibliography=references"]
         else:
             args += ["--citeproc"]
         if cfg.get("latex_template"):
             args += ["--template", str(root / cfg["latex_template"])]
         run_pandoc(pandoc, args, root)
+        if cfg.get("latex_cite_method") == "natbib":
+            tex = out_tex.read_text(encoding="utf-8")
+            tex = re.sub(r"\\bibliography\{[^}]*\}", r"\\bibliography{references}", tex)
+            out_tex.write_text(tex, encoding="utf-8")
         print(f"  → {out_tex}")
 
     # 审计
