@@ -13,7 +13,7 @@
 
 ```bash
 # 写作层（无依赖）
-cp -r sci-paper-writing ~/.claude/skills/          # 或 ~/.codex/skills/、~/.dsh/skills/
+cp -r sci-paper-writing ~/.claude/skills/          # 或 ~/.codex/skills/
 
 # 出版层
 pip install --user pypandoc-binary python-docx bibtexparser PyYAML Pillow
@@ -32,11 +32,11 @@ python <skill>/scripts/build.py             # → build/manuscript.docx + build/
 
 ## 示例
 
-[`examples/lammps-perf/`](examples/lammps-perf/) 是一篇完整中文稿的示例：6 张图（mdanal 风格）、2 张三线表、24 条参考文献（GB/T 7714）、公式 OMML。
+[`examples/lammps-perf/`](examples/lammps-perf/) 是一篇完整中文稿的示例：6 张图（统一绘图样式）、2 张三线表、24 条参考文献（GB/T 7714）、公式 OMML。
 
 ```
 examples/lammps-perf/
-├── example-manuscript.docx   ← 编译成品（作者信息已隐去）
+├── example-manuscript.docx   ← 编译成品（作者信息从略）
 ├── zh/                       ← 源稿 Markdown
 ├── figures/                  ← 图与生成脚本
 ├── references.bib            ← 24 条，DOI 可查
@@ -45,7 +45,7 @@ examples/lammps-perf/
 └── audit.md                  ← 编译验收报告
 ```
 
-示例不含原始模拟数据；图由 `figures/fig_data.csv` 与脚本生成（mdanal 另需本地安装）。
+示例不含原始模拟数据；图由 `figures/fig_data.csv` 与脚本生成，绘图样式库需自行提供。
 
 ## 检查脚本
 
@@ -54,7 +54,6 @@ examples/lammps-perf/
 
 全部只用 Python 标准库 + 可选 python-docx / bibtexparser / Pillow / PyYAML。
 
-## 来源与许可
+## 许可
 
-设计参考了五个开源 Agent Skill 项目，逐项来源见各 skill 的 `THIRD_PARTY_NOTICES.md` 与 `PROVENANCE.md`。
-本仓库以 MIT 发布；第三方工具（pandoc、CSL 样式等）各自遵循其许可证。
+本仓库以 MIT 发布。第三方组件与许可见各 skill 的 `THIRD_PARTY_NOTICES.md`；pandoc、CSL 样式等各自遵循其许可证。

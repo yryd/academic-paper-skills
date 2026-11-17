@@ -59,7 +59,7 @@ metadata:
 
 细节：`references/04-latex.md`。
 
-## 旧稿改造
+## 旧稿转换
 
 已有 Word 稿（编号引用、文末列表）→ Markdown + `[@key]`：
 

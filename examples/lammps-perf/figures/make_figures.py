@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成本文 6 张图（mdanal 风格）。
+"""生成本文 6 张图（示例绘图样式）。
 
 数据来源：
 - benchmark/data/samples.jsonl（275 条）
@@ -18,12 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # case-md-perf/
 sys.path.insert(0, str(ROOT / "benchmark" / "tools"))
-MDANAL_SRC = os.environ.get("MDANAL_SRC", "")
-if MDANAL_SRC:
-    sys.path.insert(0, MDANAL_SRC)
-
-import modeb                                          # noqa: E402
-from mdanal.plot import chart                         # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import plotstyle as chart
+                         # noqa: E402
 
 OUT = Path(__file__).resolve().parent
 DATA = ROOT / "benchmark" / "data"

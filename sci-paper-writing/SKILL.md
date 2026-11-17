@@ -106,6 +106,3 @@ python scripts/lint_style.py paper/zh/*.md --lang zh          # AI 腔与格式
 - 不要自动运行项目里的第三方脚本，不要上传作者数据。
 - 不要承诺录用、影响因子或"通过查重/AI 检测"。
 
-## 来源
-
-整合自五个开源 Agent Skill 项目（paper-skill、academic-writing-skills、scientific-agent-skills、nature-skills、research-skills）的可复用设计，按本任务重建。逐项来源、许可证与改动见 `THIRD_PARTY_NOTICES.md` 与 `CHANGELOG.md`。

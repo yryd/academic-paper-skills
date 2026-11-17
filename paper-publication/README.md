@@ -17,7 +17,7 @@ paper/ + figures/ + references.bib
 
 ```bash
 pip install --user pypandoc-binary python-docx bibtexparser PyYAML Pillow
-cp -r paper-publication ~/.dsh/skills/          # 或 ~/.claude/skills/ ~/.codex/skills/
+cp -r paper-publication ~/.claude/skills/        # 或 ~/.codex/skills/
 ```
 
 `pypandoc-binary` 自带 pandoc（3.9），不需要 root，也不需要单独装 pandoc。
@@ -53,23 +53,20 @@ build/audit.md
 | `legacy.py run old.docx --bib refs.bib -o md` | 旧 Word 稿 → 可编译 Markdown |
 | `make_reference_docx.py base.docx out.docx` | 重新生成样式模板 |
 
-## 已实测（2026-11-16）
+## 能力
 
-在 pandoc 3.9 + python-docx 1.2.0 + bibtexparser 2.1.0 上：
-
-- 插入一条新文献后重新编译，正文编号与文献表**全部重排**（1→2→3…）；
-- 3 张多面板图（2100 px）以 300 dpi 嵌入，显示 6.00 in，有效 350 dpi；
-- 5 个公式输出为 OMML（`<m:oMath>`），Word 中可编辑；
-- 中文 eastAsia 字体为宋体/黑体，正文 Times New Roman；
-- 三线表（顶/底 1.5 pt、表头下 0.75 pt、无竖线）；
-- docx → md → 重新匹配 10/10 条文献 → `[@key]` 还原。
+- 插入或删除文献后重新编译，正文编号与文献表整体重排；
+- 图按显示宽度与像素计算有效 DPI，低于阈值直接报错；
+- 公式输出为 OMML（Word 原生公式），可编辑；
+- 中文 eastAsia 字体、三线表、行号与页码由 `reference.docx` 控制；
+- 旧 Word 稿可转换为 Markdown，并把编号引用换回 `[@key]`。
 
 ## 已知限制
 
 - **Word 只作输出**：编号是渲染后的静态文字，不是 Word 域；在 Word 里拖动段落不会重排。
 - **图注位置**由 Pandoc 固定（图表标题样式），中文期刊要求"表注在下"需后处理。
 - **LaTeX 交叉引用**：`(N)` 是文本，不是 `\label/\ref`；需要时在 LaTeX 层改。
-- **本机无 Word/LibreOffice**：字体回落、分栏错位、PDF 压缩只能目检，脚本查不出。
+- **渲染检查需在 Word 或 LibreOffice 中完成**：字体回落、分栏错位、PDF 压缩脚本查不出。
 - **不做文献真伪判断**，也不判断"这篇文献是否支持这句话"。
 - 期刊模板的"完整继承"做不到：复杂模板要 python-docx/docxtpl 后处理。
 
@@ -77,4 +74,4 @@ build/audit.md
 
 MIT。pandoc 为 GPL-2.0+，仅作为外部命令调用，不随本 skill 分发；CSL 样式各自授权（常见 CC BY-SA 3.0）。
 
-来源与改动见 `THIRD_PARTY_NOTICES.md`。
+第三方组件与许可见 `THIRD_PARTY_NOTICES.md`。

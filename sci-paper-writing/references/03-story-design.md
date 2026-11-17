@@ -83,8 +83,8 @@
 所有确认写进 `paper/decisions.md`，一行一条，带日期与影响范围：
 
 ```
-2026-11-16 主线采用"解耦"表述（作者确认）。影响：摘要、Results 3.2、Discussion 第 2 段。
-2026-11-16 "离子对解离限速"仅写 Discussion，措辞用"提示"。影响：C4 强度=suggested。
+【日期】主线采用"解耦"表述（作者确认）。影响：摘要、Results 3.2、Discussion 第 2 段。
+【日期】"离子对解离限速"仅写 Discussion，措辞用"提示"。影响：C4 强度=suggested。
 ```
 
 后续任何改写与这条冲突，以 decisions 为准；要改，先改 decisions。

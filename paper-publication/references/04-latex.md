@@ -38,7 +38,7 @@ pandoc build/manuscript.md -o manuscript.tex \
 - `elsarticle` 需要 `\documentclass[preprint,12pt]{elsarticle}` + `\journal{...}`；
 - REVTeX 用 `\documentclass{revtex4-2}`，参考文献走 BibTeX；
 - ACS 用 `achemso` 文档类，`\bibliography` 自动套 ACS 样式；
-- 中文期刊常用 `ctexart`，需要 `xelatex` 编译（本机未装 TeX，需自行安装）。
+- 中文期刊常用 `ctexart`，需要 `xelatex` 编译（需自行安装 TeX 发行版）。
 
 ## 4 图与公式
 
@@ -55,7 +55,7 @@ pandoc build/manuscript.md -o manuscript.tex \
 
 ## 6 编译验证
 
-本机没有 TeX，无法验证编译。需要时：
+环境未安装 TeX 时，可先安装用户级发行版，再验证编译：
 
 ```bash
 # 安装 TinyTeX（用户级，无需 root）

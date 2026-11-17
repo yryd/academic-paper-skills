@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""旧稿改造：docx → Markdown，解析文末参考文献，把编号引用换成 [@key]。
+"""旧稿转换：docx → Markdown，解析文末参考文献，把编号引用换成 [@key]。
 
 子命令：
     legacy.py docx2md old.docx -o manuscript.md

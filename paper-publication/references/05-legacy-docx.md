@@ -1,4 +1,4 @@
-# 旧稿改造：Word → Markdown → 可编译稿
+# 旧稿转换：Word → Markdown → 可编译稿
 
 ## 0 适用场景
 
@@ -63,10 +63,3 @@ python scripts/legacy.py convert raw.md --refs refs.json --bib references.bib -o
 - 旧稿结构混乱（标题层级没设、表格是图片）：先手工整理，或直接重写；
 - 目标期刊要求 Word 原生动态引文（Zotero 插件那类）：本流程不提供，需转 Word 原生方案。
 
-## 7 与 `edit-paper` 的关系
-
-本流程吸收了 `edit-paper` 的三个思路（docx→md、文末列表解析、上标替换），但：
-
-- 不依赖 Google Scholar API（原脚本用 serper，需要付费 key，且要联网抓取）；
-- 匹配按 DOI/相似度，不按编号映射（编号一插就失效）；
-- 解析器改为"能匹配就匹配，匹配不了留原样"，不猜。
