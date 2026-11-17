@@ -1,0 +1,12 @@
+key,concept,value,unit,conditions,source,used_in
+gpu_err_median,GPU 路径中位误差,1.9,%,12 配置,A benchmark/model/accuracy.json,摘要;3.2;结论
+gpu_err_max,GPU 路径最大误差,10.1,%,12 配置,benchmark/model/accuracy.json,3.2
+cross_device_err,跨器件误差,1.3,%,A10→A800,benchmark/model/accuracy.json,摘要;3.4
+cpu_err_median,CPU 路径中位误差,14.4,%,9 点,benchmark/model/accuracy.json,摘要;3.3
+blind_err_median,盲测 15 点中位误差,15.0,%,按单步时间,benchmark/report/model.md,3.3;表 2
+blind_top1_regret,盲测 top-1 后悔值,0,%,3 体系,figures/fig_data.csv,摘要;3.3
+rho,GPU/CPU 对速率比,43.9,1,A10 对 EPYC,benchmark/model/modeB.json,2.2;讨论
+neigh_cost_bulk,体相水邻接成本,0.07,ns/对,32 rank,benchmark/report/device-library.md,3.4;图 6
+neigh_cost_go,GO 刷邻接成本,0.72,ns/对,32 rank,benchmark/report/device-library.md,3.4;图 6
+gpu_a10_rate,A10 力计算速率,2.0,G 对/s/卡,1 rank,benchmark/devices/devices.jsonl,表 1;图 4
+cpu_epyc_rate,EPYC 单核速率,43.5,M 对/s/核,1 核,benchmark/devices/devices.jsonl,表 1;图 4

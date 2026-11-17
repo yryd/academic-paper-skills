@@ -1,0 +1,6 @@
+evidence_id,evidence_type,path_or_source,what_it_shows,claim_ids
+E01,data,results/transport_summary.csv,"D_Li 与 σ 随盐浓度、温度的变化","C1;C2;C4;C5"
+E02,figure,figures/fig3_coordination_decoupling.png,"CN 分项与 τ_α–D_Li 反向关系","C1;C3;C4"
+E03,code,analysis/msd.py,"D 的计算口径：6Dt，5–20 ns 拟合",C3
+E04,author_note,notes/数据问题清单.md:12-16,"力场无极化可能高估离子对比例",L1
+E05,data,results/coordination_summary.csv,"CN 与离子对比例、停留时间",C2

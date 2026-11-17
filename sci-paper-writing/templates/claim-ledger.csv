@@ -1,0 +1,7 @@
+claim_id,claim_text,claim_kind,strength,evidence_ids,figure,section,status,note,rival_hypotheses,boundary,uncertainty,citation_keys
+C1,"盐浓度升高使 Li+ 第一壳层由醚氧主导转为 TFSI 参与增强",observation,established,E01;E02,fig3a,Results,verified,"只报分项，不报总和",,,,
+C2,"Li+ 扩散系数随盐浓度升高而下降，表观活化能升高",comparison,established,E01;E05,fig2,Results,verified,"三个温度点，Ea 限 298–373 K",,,,
+C3,"Li+ 输运与 PEO 链段弛豫解耦",comparison,supported,E02;E03,fig3b,Results,verified,"描述性结论，非机制",,"只在本工作三个盐浓度内",误差见 relaxation_summary,
+C4,"离子对解离可能是 Li+ 输运的限速环节",mechanism,suggested,E01;E02,,Discussion,unverified,"只有一个温度点","链段协同；自由体积","需第二温度或停留时间分布",,
+C5,"Nernst–Einstein 估计高估电导，且高盐更严重",comparison,established,E01,fig4,Results,verified,"H_R 的倒数为 3.2/3.7/4.7",,,,
+L1,"力场无极化可能高估离子对比例绝对值",mechanism,suggested,E04,,Limitations,verified,"只强调相对趋势",,,未量化,

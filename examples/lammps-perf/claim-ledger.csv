@@ -1,0 +1,12 @@
+claim_id,claim_text,claim_kind,strength,evidence_ids,figure,section,status,note,rival_hypotheses,boundary,uncertainty,citation_keys
+C1,单步时间可分解为力计算、打包传输、kspace 三项，参数来自直接测量,method,established,E03;E04;E06;E09,,Methods,verified,不是拟合权重模型,,仅适用于近程力+PPPM 的 LAMMPS 作业,,thompson2022;plimpton1995
+C2,GPU 最优 rank 数随体系变化：LJ 为 1、TMA-5 为 2、OPC 为 4,observation,established,E01;E08,fig-rank,Results,verified,相对 1 rank 归一化,,单卡、1–8 rank,,gecht2020
+C3,GPU 路径预测中位误差 1.9%，最大 10.1%,observation,established,E02;E03;E04,,Results,verified,四体系 12 个配置,,A10 单卡,,kondratyuk2021
+C4,盲测三体系中最快配置均为 CPU 96 rank,comparison,established,E01;E08;E10,,Results,verified,CPU 为 GPU 最优的 1.3–1.6 倍,,单节点 96 核,,gecht2020;machado2023
+C5,15 个盲测作业的 top-1 后悔值为 0，Spearman 0.40–0.70,observation,established,E01;E08,fig-blind,Results,verified,排序正确，绝对值有偏差,,3 体系×5 配置,,dey2024
+C6,CPU 路径预测中位误差 14.4%，全部 15 点为 15.0%,observation,established,E02,,Results,verified,按单步时间计,,4500–32000 原子,,sun2020
+C7,PPPM 体系上 CPU 胜出的原因是 kspace 与 Modify 不随 GPU 加速,mechanism,supported,E01;E08,fig-phase,Discussion,verified,分项占比直接可见,GPU 传输开销上升；CPU 通信占比上升,单卡、OPC 12k 为示例,,simmonett2021;oh2007
+C8,体系相关的邻接成本与 rho 相差约十倍，无法用静态特征替代,mechanism,suggested,E07;E01;E08,fig-system,Discussion,verified,三种静态代理均失败,力计算达成率随体系变化,四个体系,,halver2020
+C9,跨器件（A10→A800）一次诊断后误差 1.3%,observation,established,E02;E05,,Results,verified,同体系同 rank,,同代 GPU,,kondratyuk2018;kuznetsov2020
+C10,方法限于单机、单卡、4500–32000 原子、1–8 rank,extrapolation,supported,E06;E07,,Discussion,verified,边界即误差来源,,未覆盖多节点与 slab kspace,,cardwell2019
+C11,已有工作分别覆盖基准工具、代码内自动调优与通用性能建模，但缺少 LAMMPS 作业级、可跨器件的少量测量方案,comparison,supported,E11,,Introduction,verified,引言中的缺口论证,,仅就本文检索范围,,gratl2019;gratl2022;williams2009;dufek2021;darden1993;grindon2004;malakar2018;kumar2020;chen2023;chen2025;artigues2019

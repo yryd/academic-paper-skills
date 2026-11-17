@@ -1,0 +1,20 @@
+# 示例项目的编译配置（作者信息已隐去）
+title: "先诊断后外推：LAMMPS 作业性能预测与配置选择的分项解耦模型"
+author: []
+lang: zh
+crossref_lang: zh
+bibliography: references.bib
+csl: styles/gb-t-7714-2015-numeric.csl
+reference_doc: styles/reference.docx
+claims: claim-ledger.csv
+sections:
+  - zh/06-abstract.md
+  - zh/01-introduction.md
+  - zh/02-methods.md
+  - zh/03-results.md
+  - zh/04-discussion.md
+  - zh/05-conclusion.md
+  - zh/07-references.md
+number_sections: true
+dpi: 300
+outputs: [docx]

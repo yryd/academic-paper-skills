@@ -1,0 +1,11 @@
+zh,en,abbr,first_use,note
+聚环氧乙烷,poly(ethylene oxide),PEO,引言第1段,不用 PEO 的全称重复
+双三氟甲磺酰亚胺锂,lithium bis(trifluoromethanesulfonyl)imide,LiTFSI,引言第1段,首次出现给全称
+接触离子对,contact ion pair,CIP,结果第1节,与 solvent-separated ion pair 区分
+扩散系数,diffusion coefficient,D,方法第4节,符号斜体
+径向分布函数,radial distribution function,RDF,方法第4节,首次出现后统一用 RDF
+配位数,coordination number,CN,结果第1节,
+Nernst–Einstein 估计,Nernst–Einstein estimate,σ_NE,结果第4节,与集体电导 σ_coll 成对出现
+迁移数,transference number,t+,结果第4节,须注明定义
+链段弛豫时间,segmental relaxation time,τ_α,结果第3节,
+均方位移,mean squared displacement,MSD,方法第4节,

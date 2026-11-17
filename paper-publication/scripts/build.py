@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""把 paper/ 下的 Markdown 编译成 docx / LaTeX。
+
+用法：
+    python scripts/build.py                     # 在含 publication.yaml 的目录运行
+    python scripts/build.py --init              # 生成 publication.yaml 与 reference.docx
+    python scripts/build.py --docx-only
+    python scripts/build.py --tex
+    python scripts/build.py --check             # 只跑审计，不编译
+
+依赖：pandoc 3.1+（PATH 或 PANDOC 环境变量，或 pypandoc-binary）。
+"""
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SKILL = HERE.parent
+
+DEFAULT_CONFIG = """\
+# publication.yaml — 编译配置
+title: "论文标题"
+author: ["作者"]
+lang: zh                 # zh | en
+crossref_lang: zh        # 图/表/式 用中文还是英文标签
+bibliography: references.bib
+csl: styles/acs.csl
+reference_doc: styles/reference.docx
+sections:                # 按最终稿顺序拼接
+  - paper/zh/04-introduction.md
+  - paper/zh/01-methods.md
+  - paper/zh/02-results.md
+  - paper/zh/03-discussion.md
+  - paper/zh/05-abstract-title.md
+number_sections: true
+dpi: 300
+outputs: [docx]
+"""
+
+
+def find_pandoc():
+    env = os.environ.get("PANDOC")
+    if env and Path(env).exists():
+        return env
+    w = shutil.which("pandoc")
+    if w:
+        return w
+    try:
+        import pypandoc
+        p = pypandoc.get_pandoc_path()
+        if Path(p).exists():
+            return p
+    except Exception:
+        pass
+    return None
+
+
+def load_yaml(path):
+    try:
+        import yaml
+    except ImportError:
+        sys.exit("需要 PyYAML：pip install --user PyYAML")
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def init_project(root):
+    cfg = root / "publication.yaml"
+    if not cfg.exists():
+        cfg.write_text(DEFAULT_CONFIG, encoding="utf-8")
+        print(f"created {cfg}")
+    styles = root / "styles"
+    styles.mkdir(exist_ok=True)
+    ref = styles / "reference.docx"
+    if not ref.exists():
+        base = root / "build" / "_base.docx"
+        base.parent.mkdir(exist_ok=True)
+        pandoc = find_pandoc()
+        if not pandoc:
+            print("未找到 pandoc，跳过 reference.docx 生成")
+        else:
+            data = subprocess.run([pandoc, "--print-default-data-file", "reference.docx"],
+                                  capture_output=True, check=True).stdout
+            if not data:
+                sys.exit("无法从 pandoc 取出默认 reference.docx")
+            base.write_bytes(data)
+            subprocess.run([sys.executable, str(HERE / "make_reference_docx.py"),
+                            str(base), str(ref)], check=True)
+    for name in ("acs.csl",):
+        src = SKILL / "templates" / "styles" / name
+        dst = styles / name
+        if src.exists() and not dst.exists():
+            shutil.copy(src, dst)
+            print(f"copied styles/{name}")
+    print("下一步：编辑 publication.yaml 的 sections，然后运行 python scripts/build.py")
+
+
+def build_front_matter(cfg):
+    def y(v):
+        if isinstance(v, list):
+            return "[" + ", ".join('"%s"' % x for x in v) + "]"
+        return '"%s"' % str(v).replace('"', '\\"')
+
+    lines = ["---", f"title: {y(cfg['title'])}"]
+    if cfg.get("subtitle"):
+        lines.append(f"subtitle: {y(cfg['subtitle'])}")
+    lines.append(f"author: {y(cfg.get('author', ['']))}")
+    lines.append(f"lang: {cfg.get('lang', 'zh')}")
+    if cfg.get("bibliography"):
+        lines.append(f"bibliography: {cfg['bibliography']}")
+    if cfg.get("csl"):
+        lines.append(f"csl: {cfg['csl']}")
+    lines += ["link-citations: true", f"crossref-lang: {cfg.get('crossref_lang', 'zh')}",
+              "---", ""]
+    return "\n".join(lines)
+
+
+def concat_sections(root, sections):
+    parts = []
+    for rel in sections:
+        p = root / rel
+        if not p.exists():
+            sys.exit(f"缺少章节文件：{rel}")
+        parts.append(p.read_text(encoding="utf-8").strip())
+    return "\n\n".join(parts)
+
+
+def run_pandoc(pandoc, args, cwd):
+    print("  " + " ".join([Path(pandoc).name] + args[:3]) + " …")
+    r = subprocess.run([pandoc] + args, cwd=cwd, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stdout)
+        print(r.stderr, file=sys.stderr)
+        sys.exit(f"pandoc 失败（{r.returncode}）")
+    warn = [l for l in r.stderr.splitlines() if "translation" not in l and l.strip()]
+    for l in warn[:8]:
+        print("  " + l)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--init", action="store_true")
+    ap.add_argument("--docx-only", action="store_true")
+    ap.add_argument("--tex", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+
+    root = Path(a.root).resolve()
+    if a.init:
+        init_project(root)
+        return
+
+    cfg_path = root / "publication.yaml"
+    if not cfg_path.exists():
+        sys.exit(f"未找到 {cfg_path}；先运行 build.py --init")
+    cfg = load_yaml(cfg_path)
+    pandoc = find_pandoc()
+    if not pandoc:
+        sys.exit("未找到 pandoc。安装：pip install --user pypandoc-binary，"
+                 "或设置 PANDOC=/path/to/pandoc")
+
+    build = root / "build"
+    build.mkdir(exist_ok=True)
+    md = build / "manuscript.md"
+    md.write_text(build_front_matter(cfg) + concat_sections(root, cfg["sections"]),
+                  encoding="utf-8")
+    print(f"源文件：{md}  ({len(md.read_text(encoding='utf-8'))} 字符)")
+
+    base = [str(md), "--lua-filter", str(HERE / "crossref.lua"),
+            "--citeproc", "--dpi", str(cfg.get("dpi", 300)),
+            "--resource-path", f"{root}:{root / 'figures'}",
+            "-M", f"crossref-lang={cfg.get('crossref_lang', 'zh')}"]
+    if cfg.get("bibliography"):
+        base += ["--bibliography", str(root / cfg["bibliography"])]
+    if cfg.get("csl"):
+        base += ["--csl", str(root / cfg["csl"])]
+    if cfg.get("number_sections", True):
+        base += ["--number-sections"]
+
+    outputs = cfg.get("outputs", ["docx"])
+    out_docx = build / "manuscript.docx"
+    if not a.check and ("docx" in outputs or a.docx_only):
+        args = base + ["--reference-doc", str(root / cfg.get(
+            "reference_doc", "styles/reference.docx")), "-o", str(out_docx)]
+        run_pandoc(pandoc, args, root)
+        print(f"  → {out_docx}")
+
+    if not a.check and ("tex" in outputs or a.tex):
+        out_tex = build / "manuscript.tex"
+        args = base + ["--standalone", "-t", "latex", "-o", str(out_tex)]
+        run_pandoc(pandoc, args, root)
+        print(f"  → {out_tex}")
+
+    # 审计
+    report = []
+    sys.path.insert(0, str(HERE))
+    bib = root / cfg["bibliography"] if cfg.get("bibliography") else None
+    claims = root / cfg.get("claims", "paper/claim-ledger.csv")
+    if bib and bib.exists():
+        try:
+            import cite_audit
+            text, _code, _data = cite_audit.audit(
+                bib, md, claims if claims.exists() else None)
+            report.append(text)
+        except Exception as e:
+            report.append(f"## 引文审计\n\n审计失败：{e}\n")
+    else:
+        report.append("## 引文审计\n\n未配置 bibliography，跳过。\n")
+
+    if out_docx.exists():
+        try:
+            import docx_audit
+            text, _code, _data = docx_audit.audit(out_docx, cfg)
+            report.append(text)
+        except Exception as e:
+            report.append(f"## docx 验收\n\n审计失败：{e}\n")
+
+    (build / "audit.md").write_text("\n".join(report), encoding="utf-8")
+    print(f"  → {build / 'audit.md'}")
+
+
+if __name__ == "__main__":
+    main()

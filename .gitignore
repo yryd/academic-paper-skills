@@ -1,0 +1,13 @@
+# 只纳入发布内容；工作区的原始数据、文献样本与过程文件不入库
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/sci-paper-writing/
+!/paper-publication/
+!/examples/
+
+__pycache__/
+*.pyc
+.DS_Store
+examples/*/build/

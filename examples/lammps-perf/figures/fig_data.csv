@@ -1,0 +1,46 @@
+figure,series,x,measured_nsday,predicted_nsday,note
+fig2,LJ 水盒 32k,1,,,相对 1 rank 100.0%
+fig2,LJ 水盒 32k,2,,,相对 1 rank 94.0%
+fig2,LJ 水盒 32k,4,,,相对 1 rank 71.9%
+fig2,LJ 水盒 32k,8,,,相对 1 rank 44.8%
+fig2,TMA-5 界面,1,,,相对 1 rank 100.0%
+fig2,TMA-5 界面,2,,,相对 1 rank 121.6%
+fig2,TMA-5 界面,4,,,相对 1 rank 112.8%
+fig2,TMA-5 界面,8,,,相对 1 rank 63.4%
+fig2,OPC 水盒 12k,1,,,相对 1 rank 100.0%
+fig2,OPC 水盒 12k,2,,,相对 1 rank 165.0%
+fig2,OPC 水盒 12k,4,,,相对 1 rank 221.4%
+fig2,OPC 水盒 12k,8,,,相对 1 rank 168.5%
+fig5,flowx_gom_F0p1/c32,,8.208,5.649,blind test
+fig5,flowx_gom_F0p1/c64,,13.041,9.787,blind test
+fig5,flowx_gom_F0p1/c96,,14.397,12.943,blind test
+fig5,flowx_gom_F0p1/g4,,9.386,8.358,blind test
+fig5,flowx_gom_F0p1/g8,,6.852,11.009,blind test
+fig5,mol1/c32,,15.149,13.245,blind test
+fig5,mol1/c64,,16.554,16.353,blind test
+fig5,mol1/c96,,20.571,17.882,blind test
+fig5,mol1/g4,,14.311,12.324,blind test
+fig5,mol1/g8,,12.888,15.567,blind test
+fig5,B-flex/c32,,17.786,23.803,blind test
+fig5,B-flex/c64,,29.703,31.816,blind test
+fig5,B-flex/c96,,33.38,36.685,blind test
+fig5,B-flex/g4,,21.08,21.29,blind test
+fig5,B-flex/g8,,12.135,26.281,blind test
+fig6,体相水,,,,neigh cost 0.070
+fig6,slab 水,,,,neigh cost 0.220
+fig6,slab d24,,,,neigh cost 0.530
+fig6,GO 刷,,,,neigh cost 0.720
+fig4,EPYC 7K62,,43.46,,cpu pair rate (M/s/core)
+fig4,Xeon 8358,,49.3,,cpu pair rate (M/s/core)
+fig4,i9-14900K,,86.0,,cpu pair rate (M/s/core)
+fig4,A10,,1.96,,gpu pair rate (G/s/card)
+fig4,A800,,2.56,,gpu pair rate (G/s/card)
+fig4,RTX 5090,,3.05,,gpu pair rate (G/s/card)
+fig3,CPU 16,,,,Pair=72.0; Kspace=13.6; Neigh=3.8; Comm=6.6; Modify=4.1
+fig3,CPU 32,,,,Pair=63.1; Kspace=16.1; Neigh=3.5; Comm=11.0; Modify=6.3
+fig3,CPU 64,,,,Pair=45.4; Kspace=18.4; Neigh=2.7; Comm=21.6; Modify=12.0
+fig3,CPU 96,,,,Pair=30.9; Kspace=22.2; Neigh=2.0; Comm=29.0; Modify=15.9
+fig3,GPU 1,,,,Pair=3.6; Kspace=83.9; Neigh=0.0; Comm=1.9; Modify=10.5
+fig3,GPU 2,,,,Pair=9.3; Kspace=74.5; Neigh=0.0; Comm=5.0; Modify=11.1
+fig3,GPU 4,,,,Pair=19.6; Kspace=61.6; Neigh=0.0; Comm=7.5; Modify=11.3
+fig3,GPU 8,,,,Pair=31.8; Kspace=34.2; Neigh=0.0; Comm=9.0; Modify=25.0

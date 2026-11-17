@@ -1,0 +1,5 @@
+key,concept,value,unit,conditions,source,used_in
+D_Li_EO20_298,D_Li,8.4,1e-12 m2/s,"EO:Li=20; 298 K; 5-20 ns fit",results/transport_summary.csv,"摘要;R1;图2;结论"
+D_Li_EO8_298,D_Li,2.3,1e-12 m2/s,"EO:Li=8; 298 K",results/transport_summary.csv,"摘要;R1;图2"
+CN_Li_OtfN_EO20_298,CN(Li-O_TFSI),0.45,1,"EO:Li=20; 298 K; r_cut=3.2 A",results/coordination_summary.csv,"R1;图3a"
+sigma_NE_ratio_EO8,sigma_NE/sigma_coll,4.7,1,"EO:Li=8; 298 K",results/transport_summary.csv,"R4;图4;讨论"
