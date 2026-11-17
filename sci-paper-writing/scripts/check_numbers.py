@@ -77,6 +77,11 @@ def pool_from_data(paths, dense_rows=200, dense_vals=150):
                     if os.path.splitext(n)[1].lower() in EXT:
                         files.append(os.path.join(root, n))
         for fp in files:
+            low = os.path.basename(fp).lower()
+            if low.startswith("manuscript") and low.endswith(".md"):
+                continue
+            if os.sep + "build" + os.sep in fp:
+                continue
             try:
                 with open(fp, encoding="utf-8", errors="replace") as f:
                     lines = f.readlines()
@@ -101,12 +106,7 @@ def traced(v, pool, tol):
         if p == 0:
             ok = (v == 0)
         else:
-            ok = abs(abs(v) - abs(p)) <= tol * max(abs(p), 1e-12)
-            if not ok:
-                for k in (100, 0.01):
-                    if abs(abs(v) - abs(p) * k) <= tol * max(abs(p) * k, 1e-12):
-                        ok = True
-                        break
+            ok = abs(v - p) <= tol * max(abs(p), 1e-12)
         if ok:
             if not dense:
                 return "strong", src

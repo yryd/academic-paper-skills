@@ -12,6 +12,7 @@
 依赖：pandoc 3.1+（PATH 或 PANDOC 环境变量，或 pypandoc-binary）。
 """
 import argparse
+import re
 import os
 import shutil
 import subprocess
@@ -57,6 +58,28 @@ def find_pandoc():
     except Exception:
         pass
     return None
+
+
+LABEL_DEF = re.compile(r"\{#((?:fig|tbl|eq)-[A-Za-z0-9_-]+)")
+LABEL_REF = re.compile(r"@((?:fig|tbl|eq)-[A-Za-z0-9_-]+)")
+
+
+def check_labels(text):
+    """返回 (重复定义, 未定义引用)。标签只允许 fig-/tbl-/eq- 前缀。"""
+    defs = LABEL_DEF.findall(text)
+    seen, dup = set(), []
+    for d in defs:
+        if d in seen:
+            dup.append(d)
+        seen.add(d)
+    refs = set(LABEL_REF.findall(text))
+    return sorted(set(dup)), sorted(refs - seen)
+
+
+def pandoc_version(pandoc):
+    out = subprocess.run([pandoc, "--version"], capture_output=True, text=True).stdout
+    m = re.search(r"pandoc(?:\.exe)?\s+(\d+)\.(\d+)", out)
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
 def load_yaml(path):
@@ -175,6 +198,20 @@ def main():
     md.write_text(build_front_matter(cfg) + concat_sections(root, cfg["sections"]),
                   encoding="utf-8")
     print(f"源文件：{md}  ({len(md.read_text(encoding='utf-8'))} 字符)")
+
+    ver = pandoc_version(pandoc)
+    if ver < (3, 1):
+        sys.exit(f"pandoc {ver[0]}.{ver[1]} 过旧；本项目以 3.9 验证，请升级到 3.1 以上。")
+    if ver != (3, 9):
+        print(f"  提示：当前 pandoc {ver[0]}.{ver[1]}，本项目以 3.9 验证；特性差异需自行确认。")
+
+    dup, unknown = check_labels(md.read_text(encoding="utf-8"))
+    if dup or unknown:
+        if dup:
+            print("标签重复定义：" + ", ".join(dup), file=sys.stderr)
+        if unknown:
+            print("引用未定义的标签：" + ", ".join(unknown), file=sys.stderr)
+        sys.exit(1)
 
     base = [str(md), "--lua-filter", str(HERE / "crossref.lua"),
             "--dpi", str(cfg.get("dpi", 300)),
