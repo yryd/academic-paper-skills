@@ -246,10 +246,23 @@ def main():
             args += ["--citeproc"]
         if cfg.get("latex_template"):
             args += ["--template", str(root / cfg["latex_template"])]
+        if cfg.get("abstract_section"):
+            raw = (root / cfg["abstract_section"]).read_text(encoding="utf-8")
+            m = re.search(r"^#\s*Abstract\b[^\n]*\n(.*?)(?=^#\s|\Z)", raw, re.S | re.M | re.I)
+            if m:
+                en = " ".join(x.strip() for x in m.group(1).splitlines() if x.strip())
+                en = re.sub(r"\*\*(Keywords|关键词)：?\*\*.*", "", en, flags=re.I).strip()
+                if en:
+                    args += ["-M", f"abstract={en}"]
+            kw = re.search(r"\*\*Keywords[:：]\*\*\s*(.+)", raw, re.I)
+            if kw:
+                args += ["-M", f"keywords={kw.group(1).strip()}"]
         run_pandoc(pandoc, args, root)
+        tex = out_tex.read_text(encoding="utf-8")
         if cfg.get("latex_cite_method") == "natbib":
-            tex = out_tex.read_text(encoding="utf-8")
             tex = re.sub(r"\\bibliography\{[^}]*\}", r"\\bibliography{references}", tex)
+        if cfg.get("abstract_section"):
+            tex = re.sub(r"\\section\*\{(摘要|Abstract)\}.*?(?=\\section)", "", tex, flags=re.S)
             out_tex.write_text(tex, encoding="utf-8")
         print(f"  → {out_tex}")
 

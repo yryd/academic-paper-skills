@@ -70,6 +70,7 @@ build/audit.md
 outputs: [docx, tex]
 latex_template: styles/els-cas/pandoc-cas-sc.tex   # Pandoc 适配模板
 latex_cite_method: citeproc                        # citeproc | natbib
+abstract_section: paper/zh/06-abstract.md           # 摘要与关键词进入 LaTeX 元数据
 ```
 
 - `citeproc`：参考文献内联进 `.tex`，与 Word 共用同一套 CSL；
