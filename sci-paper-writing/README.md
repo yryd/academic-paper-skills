@@ -36,7 +36,8 @@ sci-paper-writing/
 │   ├── 06-zh-deai.md              中文 AI 腔诊断表
 │   ├── 07-zh2en.md                中译英五步与回译抽检
 │   ├── 08-consistency.md          七类一致性与交付清单
-│   └── 09-domain-md-materials.md  MD/计算材料领域规范
+│   ├── 09-domain-md-materials.md  MD/计算材料领域规范
+│   └── 10-literature-positioning.md 有边界的文献定位与近邻工作表
 ├── templates/                     档案、台账、结构、决策记录、术语、数值、修订记录
 ├── scripts/                       inventory / check_ledger / check_numbers / lint_style
 └── agents/openai.yaml             可选界面元数据

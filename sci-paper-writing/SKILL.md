@@ -28,7 +28,7 @@ metadata:
 | 阶段 | 做什么 | 产出 | 门禁 | 参考 |
 |---|---|---|---|---|
 | **S0 建底座** | 读项目：索引 → 图/数据/脚本三角核对 → 笔记与结论对读 | `research/dossier.md`、`evidence-registry.csv` | 与论文相关的维度已检查（不适用可标，不凑数量）；图可溯源；缺口按实际记录 | `references/02-research-dossier.md` |
-| **S1 定故事** | 2–3 个候选故事线 + 推荐 + 只问会改变下一步的 1–2 个问题；作者确认 | `paper/outline.md`、`decisions.md` | 一句话主张确认；大纲作为独立对象确认；贡献 2–3 项；non-claims 按实际 | `references/03-story-design.md` |
+| **S1 定故事** | 2–3 个候选故事线 + 推荐 + 只问会改变下一步的 1–2 个问题；缺口需要时做轻量文献定位 | `paper/outline.md`、`decisions.md`、`research/dossier.md` | 一句话主张确认；大纲作为独立对象确认；近邻工作表可读 | `references/03-story-design.md`、`10-literature-positioning.md` |
 | **S2 写中文** | 默认一次一节；作者明确授权时可批量 | `paper/zh/*.md`、`claim-ledger.csv` | 本节 claims 与数值可追溯；未授权不扩到其他节 | `references/05-zh-writing.md` |
 | **S3 修中文** | 逻辑轮 → 一致性轮 → 表达轮 | 定稿 `paper/zh/` | 脚本通过；四处一致；作者通读 | `references/06-zh-deai.md`、`08-consistency.md` |
 | **S4 译英文** | 术语锁定 → 信息单元重构 → 语域校准 → 回译抽检 → 一致性 | `paper/en/*.md` | 中英数字对齐；术语全覆盖；error 清零 | `references/07-zh2en.md` |
