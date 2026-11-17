@@ -9,7 +9,8 @@
 做的事：
 - A4、页边距 2.54 cm、行号、页脚页码
 - 正文：Times New Roman + 宋体（eastAsia），10.5 pt，1.5 倍行距，首行缩进 2 字符
-- 标题：黑体，三级字号
+- 标题：宋体加粗；一级 12 pt、二级 11 pt、三级 10.5 pt（对齐 CAS 版式）
+- 论文题目 18 pt 居中；作者/单位 10.5 pt 居中；摘要与关键词 9 pt
 - 图注/表注：9 pt，居中
 - 参考文献：9 pt，悬挂缩进
 - 表格样式 Table：三线表
@@ -18,6 +19,7 @@ import argparse
 import copy
 
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -25,7 +27,7 @@ from docx.shared import Cm, Pt
 
 LATIN = "Times New Roman"
 CJK = "宋体"
-CJK_HEAD = "黑体"
+CJK_HEAD = "宋体"
 
 
 def set_east_asia(style, font):
@@ -93,8 +95,59 @@ def main():
                 st.paragraph_format.first_line_indent = Pt(21)  # 2 字符
                 st.paragraph_format.space_after = Pt(0)
 
+    # ---- 论文题目 / 作者 / 摘要 ----
+    title = style_or_none(doc, "Title")
+    if title is not None:
+        title.font.name = LATIN
+        title.font.size = Pt(18)
+        title.font.bold = True
+        title.font.color.rgb = None
+        set_east_asia(title, CJK)
+        title.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        title.paragraph_format.space_before = Pt(0)
+        title.paragraph_format.space_after = Pt(12)
+        title.paragraph_format.line_spacing = 1.2
+
+    for name, size in (("Subtitle", 12), ("Author", 10.5), ("Date", 10.5)):
+        st = style_or_none(doc, name)
+        if st is None:
+            continue
+        st.font.name = LATIN
+        st.font.size = Pt(size)
+        set_east_asia(st, CJK)
+        st.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        st.paragraph_format.first_line_indent = Pt(0)
+        st.paragraph_format.space_after = Pt(6)
+
+    for name in ("Abstract", "Keywords"):
+        st = style_or_none(doc, name)
+        if st is None:
+            continue
+        st.font.name = LATIN
+        st.font.size = Pt(9)
+        set_east_asia(st, CJK)
+        st.paragraph_format.first_line_indent = Pt(0)
+        st.paragraph_format.line_spacing = 1.0
+        st.paragraph_format.space_before = Pt(6)
+        st.paragraph_format.space_after = Pt(6)
+
+    # ---- 摘要标题（不进入章节编号） ----
+    try:
+        at = doc.styles["Abstract Title"]
+    except KeyError:
+        at = doc.styles.add_style("Abstract Title", WD_STYLE_TYPE.PARAGRAPH)
+        at.base_style = doc.styles["Heading 1"]
+    at.font.name = LATIN
+    at.font.size = Pt(12)
+    at.font.bold = True
+    at.font.color.rgb = None
+    set_east_asia(at, CJK)
+    at.paragraph_format.space_before = Pt(12)
+    at.paragraph_format.space_after = Pt(6)
+    at.paragraph_format.first_line_indent = Pt(0)
+
     # ---- 标题 ----
-    heads = {"Heading 1": 16, "Heading 2": 14, "Heading 3": 12}
+    heads = {"Heading 1": 12, "Heading 2": 11, "Heading 3": 10.5}
     for name, size in heads.items():
         st = style_or_none(doc, name)
         if st is None:
@@ -106,6 +159,7 @@ def main():
         set_east_asia(st, CJK_HEAD)
         st.paragraph_format.space_before = Pt(12 if name == "Heading 1" else 6)
         st.paragraph_format.space_after = Pt(6 if name == "Heading 1" else 3)
+        st.paragraph_format.keep_with_next = True
         st.paragraph_format.first_line_indent = Pt(0)
 
     # ---- 图注 / 表注 ----

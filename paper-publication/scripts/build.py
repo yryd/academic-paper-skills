@@ -231,6 +231,22 @@ def main():
         args = base + ["--citeproc", "--reference-doc", str(root / cfg.get(
             "reference_doc", "styles/reference.docx")), "-o", str(out_docx)]
         run_pandoc(pandoc, args, root)
+        try:
+            from docx import Document
+            from docx.shared import Pt
+            doc = Document(str(out_docx))
+            for para in doc.paragraphs:
+                if para.style.name == "Heading 1" and para.text.strip() in ("摘要", "Abstract"):
+                    para.style = doc.styles["Abstract Title"]
+            for tbl in doc.tables:
+                for row in tbl.rows:
+                    for cell in row.cells:
+                        for para in cell.paragraphs:
+                            for run in para.runs:
+                                run.font.size = Pt(9)
+            doc.save(str(out_docx))
+        except Exception as exc:
+            print(f"  警告：docx 后处理跳过（{exc}）")
         print(f"  → {out_docx}")
 
     if not a.check and ("tex" in outputs or a.tex):
