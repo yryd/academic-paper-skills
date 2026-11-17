@@ -71,6 +71,7 @@ outputs: [docx, tex]
 latex_template: styles/els-cas/pandoc-cas-sc.tex   # Pandoc 适配模板
 latex_cite_method: citeproc                        # citeproc | natbib
 abstract_section: paper/zh/06-abstract.md           # 摘要与关键词进入 LaTeX 元数据
+cjk: true                                           # 中文稿加 ctex/Fandol（英文投稿可省略）
 ```
 
 - `citeproc`：参考文献内联进 `.tex`，与 Word 共用同一套 CSL；
@@ -111,6 +112,6 @@ MIT。pandoc 为 GPL-2.0+，仅作为外部命令调用，不随本 skill 分发
 |---|---|
 | Word 构建、引文编号、图表标签、图片 DPI、三线表 | 已在本仓库示例上验证 |
 | CAS `.tex` 生成（元数据、natbib、书目路径） | 已验证转换结果 |
-| CAS 实际编译 | **未验证**：需要本地 TeX；本环境无 TeX，且 release 资产不可达 |
+| CAS 实际编译 | **已验证**：tectonic 0.17 + `cas-sc` + `ctex`（Fandol），示例 8 页 PDF |
 | Word 渲染目检（分页、字体回落、表格溢出） | **未验证**：需要 Word 或 LibreOffice |
 | Overleaf 工程包 | 已生成，可直接上传编译 |

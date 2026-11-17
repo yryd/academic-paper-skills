@@ -4,6 +4,9 @@
 $if(natbib)$\usepackage[$if(numbers)$numbers$else$authoryear$endif$,longnamesfirst]{natbib}$endif$
 $if(citeproc)$\usepackage[authoryear,longnamesfirst]{natbib}$endif$
 
+\usepackage{longtable,booktabs,array}
+$if(cjk)$\usepackage[UTF8,fontset=fandol]{ctex}$endif$
+
 \begin{document}
 \shorttitle{$shorttitle$}
 \shortauthors{$shortauthors$}

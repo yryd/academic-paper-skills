@@ -19,8 +19,9 @@ number_sections: true
 dpi: 300
 outputs: [docx, tex]
 latex_template: styles/els-cas/pandoc-cas-sc.tex
+cjk: true
 abstract_section: zh/06-abstract.md
-latex_cite_method: citeproc
+latex_cite_method: natbib
 affiliation: "示例单位"
 shorttitle: "LAMMPS 性能预测"
 shortauthors: "示例作者"

@@ -251,6 +251,8 @@ def main():
             if not any(tpl.parent.glob("*.cls")):
                 sys.exit(f"模板目录缺少文档类（.cls）：{tpl.parent}")
             args += ["--template", str(tpl)]
+            if cfg.get("cjk"):
+                args += ["-M", "cjk=true"]
         if cfg.get("abstract_section"):
             raw = (root / cfg["abstract_section"]).read_text(encoding="utf-8")
             m = re.search(r"^#\s*Abstract\b[^\n]*\n(.*?)(?=^#\s|\Z)", raw, re.S | re.M | re.I)
@@ -266,9 +268,28 @@ def main():
         tex = out_tex.read_text(encoding="utf-8")
         if cfg.get("latex_cite_method") == "natbib":
             tex = re.sub(r"\\bibliography\{[^}]*\}", r"\\bibliography{references}", tex)
+        sup = {"⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+               "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+               "⁻": "−", "⁺": "+"}
+        def _sup(m):
+            return "\\textsuperscript{" + "".join(sup[c] for c in m.group(0)) + "}"
+        tex = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+", _sup, tex)
         if cfg.get("abstract_section"):
             tex = re.sub(r"\\section\*\{(摘要|Abstract)\}.*?(?=\\section)", "", tex, flags=re.S)
-            out_tex.write_text(tex, encoding="utf-8")
+        out_tex.write_text(tex, encoding="utf-8")
+
+        # 让 build/ 自包含：模板类文件与正文引用的图
+        import shutil
+        if cfg.get("latex_template"):
+            for pat in ("*.cls", "*.sty", "*.bst"):
+                for f in tpl.parent.glob(pat):
+                    shutil.copy2(f, build / f.name)
+        for rel in re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex):
+            src = root / rel
+            if src.exists():
+                dst = build / "figures" / src.name
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
         print(f"  → {out_tex}")
 
     # 审计
