@@ -77,6 +77,14 @@ abstract_section: paper/zh/06-abstract.md           # 摘要与关键词进入 L
 - `natbib`：输出 `\citep{}` + `\bibliography{references}`（`.bib` 自动复制到 build/），适合 Elsevier 等要求 BibTeX 工作流的期刊；
 - 两者互斥，不能同时启用。
 
+打包上传 Overleaf：
+
+```bash
+python scripts/package_tex.py --root <项目>   # → build/cas-project.zip
+```
+
+zip 内含 `.tex`、`.bib`、`cas-sc.cls`、`cas-common.sty`、`cas-model2-names.bst` 与正文引用的图；上传后以 `manuscript.tex` 为主文件编译即可。
+
 编译前会校验标签：重复定义或引用了未定义的 `fig-/tbl-/eq-` 标签直接失败；pandoc 低于 3.1 报错，非 3.9 给出提示（本项目以 3.9 验证）。
 
 随包提供 Elsevier CAS 单栏类（`templates/styles/els-cas/`，LPPL-1.2）与适配模板；生成 `.tex` 后需在本地 TeX 环境实际编译，只有 `.tex` 写出不算验证。
