@@ -70,7 +70,7 @@ def audit(path, cfg=None):
             problems.append(f"{m.split('/')[-1]}：宽 {width_in:.2f} in 超出正文宽 {MEDIA_W} in")
 
     # 公式
-    omath = doc.count("<m:oMath")
+    omath = len(re.findall(r"<m:oMath[ >]", doc))
     if omath == 0:
         warns.append("没有检测到 OMML 公式（若正文无公式可忽略）")
 
@@ -96,8 +96,16 @@ def audit(path, cfg=None):
 
     # 参考文献条数
     paras = re.findall(r"<w:p[ >].*?</w:p>", doc, re.S)
-    refs = sum(1 for p in paras
-               if re.match(r"^[\[(]\d+[\])]\s*", _text_of(p)))
+    texts = [_text_of(p).strip() for p in paras]
+    start = 0
+    for i, t in enumerate(texts):
+        if re.match(r"^(参考文献|References)\s*$", t, re.I):
+            start = i + 1
+            break
+    refs = sum(1 for t in texts[start:]
+               if re.match(r"^[\[(]\d+[\])]\s*", t))
+    if "图 图" in text or "表 表" in text:
+        problems.append("发现重复的图表前缀（如“图 图 1”）：检查源稿是否写成“图 @fig-x”")
     if refs == 0:
         warns.append("未识别到参考文献条目（(1) 开头）")
 

@@ -165,7 +165,7 @@ S0 建底座 → G0 → S1 定故事 → G1 → S2 写中文 → G2 → S3 修�
 
 作者隔几天回来时，按下面顺序恢复，不要重读全部材料：
 
-1. 读 `paper/decisions.md`（作者确认过什么）
+1. 读 `paper/decisions.md` 顶部状态块（当前任务、已确认、待决定、当前文件、下一步）
 2. 读 `paper/outline.md` 与 `paper/claim-ledger.csv`（结构到哪了）
 3. 读 `research/dossier.md` 的第 9 节（缺口是否已补）
 4. 跑一次 `check_ledger.py`（台账是否还一致）

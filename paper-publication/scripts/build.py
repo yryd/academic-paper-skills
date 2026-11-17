@@ -209,15 +209,17 @@ def main():
 
     # 审计
     report = []
+    audit_failed = False
     sys.path.insert(0, str(HERE))
     bib = root / cfg["bibliography"] if cfg.get("bibliography") else None
     claims = root / cfg.get("claims", "paper/claim-ledger.csv")
     if bib and bib.exists():
         try:
             import cite_audit
-            text, _code, _data = cite_audit.audit(
+            text, code, _data = cite_audit.audit(
                 bib, md, claims if claims.exists() else None)
             report.append(text)
+            audit_failed = audit_failed or code != 0
         except Exception as e:
             report.append(f"## 引文审计\n\n审计失败：{e}\n")
     else:
@@ -226,13 +228,17 @@ def main():
     if out_docx.exists():
         try:
             import docx_audit
-            text, _code, _data = docx_audit.audit(out_docx, cfg)
+            text, code, _data = docx_audit.audit(out_docx, cfg)
             report.append(text)
+            audit_failed = audit_failed or code != 0
         except Exception as e:
             report.append(f"## docx 验收\n\n审计失败：{e}\n")
 
     (build / "audit.md").write_text("\n".join(report), encoding="utf-8")
     print(f"  → {build / 'audit.md'}")
+    if audit_failed:
+        print("验收未通过：产物已写出，但 audit.md 中有必须修复的错误。")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

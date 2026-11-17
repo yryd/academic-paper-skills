@@ -11,5 +11,6 @@
 | PyYAML | MIT | 读取 publication.yaml |
 | Pillow | HPND | 读取图片尺寸与 DPI |
 | CSL 样式 | 各样式不同（常见 CC BY-SA 3.0） | 引文格式，见文件内 `rights` 字段 |
+| Elsevier CAS 文档类 | LPPL-1.2 | `templates/styles/els-cas/`，随模板分发 |
 
 本项目自身以 MIT 发布，见 `LICENSE`。

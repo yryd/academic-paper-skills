@@ -1,7 +1,7 @@
 interface:
   display_name: "科研论文写作（材料·化学·物理）"
   short_description: "从已完成的研究目录写出可追溯的中文初稿，再译为英文"
-  default_prompt: "Use $sci-paper-writing to read my finished research project, build a traceable dossier, agree on the storyline with me, then draft the Chinese manuscript and translate it into English."
+  default_prompt: "Use $sci-paper-writing to work on this paper with me. Read the materials and confirmed decisions, tell me the current stage, discuss the storyline and outline, then draft or revise only the sections I confirm. Each round, deliver the current stage result and the few questions that need my decision."
 policy:
   products:
   - chatgpt

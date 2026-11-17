@@ -14,6 +14,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 
 CLAIM_COLS = ["claim_id", "claim_text", "claim_kind", "strength",
@@ -45,6 +46,10 @@ def read_csv(path, required):
             item["_extra"] = ",".join(str(x) for x in r["_extra"])
         clean.append(item)
     return clean, []
+
+
+def _tokens(value):
+    return {t.strip() for t in re.split(r"[;,]", value or "") if t.strip()}
 
 
 def main():
@@ -138,7 +143,7 @@ def main():
     for r in evid:
         declared = {x.strip() for x in r["claim_ids"].replace(";", ",").split(",") if x.strip()}
         actual = {c["claim_id"] for c in claims
-                  if r["evidence_id"] in c["evidence_ids"].replace(";", ",")}
+                  if r["evidence_id"] in _tokens(c["evidence_ids"])}
         if declared and declared != actual:
             warns.append(f"{r['evidence_id']}: claim_ids {sorted(declared)} "
                          f"!= back-references {sorted(actual)}")

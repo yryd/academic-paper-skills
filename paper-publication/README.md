@@ -61,6 +61,23 @@ build/audit.md
 - 中文 eastAsia 字体、三线表、行号与页码由 `reference.docx` 控制；
 - 旧 Word 稿可转换为 Markdown，并把编号引用换回 `[@key]`。
 
+
+## LaTeX 模板
+
+`publication.yaml` 增加三个字段即可走模板路径：
+
+```yaml
+outputs: [docx, tex]
+latex_template: styles/els-cas/pandoc-cas-sc.tex   # Pandoc 适配模板
+latex_cite_method: citeproc                        # citeproc | natbib
+```
+
+- `citeproc`：参考文献内联进 `.tex`，与 Word 共用同一套 CSL；
+- `natbib`：输出 `\cite{}`，由模板调用 `\bibliography{}`，适合 Elsevier 等要求 BibTeX 工作流的期刊；
+- 两者互斥，不能同时启用。
+
+随包提供 Elsevier CAS 单栏类（`templates/styles/els-cas/`，LPPL-1.2）与适配模板；生成 `.tex` 后需在本地 TeX 环境实际编译，只有 `.tex` 写出不算验证。
+
 ## 已知限制
 
 - **Word 只作输出**：编号是渲染后的静态文字，不是 Word 域；在 Word 里拖动段落不会重排。

@@ -37,7 +37,7 @@ sci-paper-writing/
 │   ├── 07-zh2en.md                中译英五步与回译抽检
 │   ├── 08-consistency.md          七类一致性与交付清单
 │   └── 09-domain-md-materials.md  MD/计算材料领域规范
-├── templates/                     档案、台账、结构、术语、数值、修订记录
+├── templates/                     档案、台账、结构、决策记录、术语、数值、修订记录
 ├── scripts/                       inventory / check_ledger / check_numbers / lint_style
 └── agents/openai.yaml             可选界面元数据
 ```
