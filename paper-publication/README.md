@@ -103,3 +103,14 @@ zip 内含 `.tex`、`.bib`、`cas-sc.cls`、`cas-common.sty`、`cas-model2-names
 MIT。pandoc 为 GPL-2.0+，仅作为外部命令调用，不随本 skill 分发；CSL 样式各自授权（常见 CC BY-SA 3.0）。
 
 第三方组件与许可见 `THIRD_PARTY_NOTICES.md`。
+
+
+## 验证状态
+
+| 项 | 状态 |
+|---|---|
+| Word 构建、引文编号、图表标签、图片 DPI、三线表 | 已在本仓库示例上验证 |
+| CAS `.tex` 生成（元数据、natbib、书目路径） | 已验证转换结果 |
+| CAS 实际编译 | **未验证**：需要本地 TeX；本环境无 TeX，且 release 资产不可达 |
+| Word 渲染目检（分页、字体回落、表格溢出） | **未验证**：需要 Word 或 LibreOffice |
+| Overleaf 工程包 | 已生成，可直接上传编译 |

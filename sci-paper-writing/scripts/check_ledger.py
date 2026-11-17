@@ -133,7 +133,9 @@ def main():
             warns.append(f"{eid}: empty path_or_source")
         elif t in {"data", "figure", "code"}:
             p = src if os.path.isabs(src) else os.path.join(a.root, src)
-            if not any(ch in src for ch in "*?["):
+            if src.startswith("external:"):
+                pass
+            elif not any(ch in src for ch in "*?["):
                 if not os.path.exists(p):
                     warns.append(f"{eid}: path does not exist: {src}")
         if eid not in used:

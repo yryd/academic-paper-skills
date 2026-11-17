@@ -245,7 +245,12 @@ def main():
         else:
             args += ["--citeproc"]
         if cfg.get("latex_template"):
-            args += ["--template", str(root / cfg["latex_template"])]
+            tpl = root / cfg["latex_template"]
+            if not tpl.exists():
+                sys.exit(f"LaTeX 适配模板不存在：{tpl}")
+            if not any(tpl.parent.glob("*.cls")):
+                sys.exit(f"模板目录缺少文档类（.cls）：{tpl.parent}")
+            args += ["--template", str(tpl)]
         if cfg.get("abstract_section"):
             raw = (root / cfg["abstract_section"]).read_text(encoding="utf-8")
             m = re.search(r"^#\s*Abstract\b[^\n]*\n(.*?)(?=^#\s|\Z)", raw, re.S | re.M | re.I)
