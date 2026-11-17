@@ -114,6 +114,11 @@ def build_front_matter(cfg):
         lines.append(f"bibliography: {cfg['bibliography']}")
     if cfg.get("csl"):
         lines.append(f"csl: {cfg['csl']}")
+    for key in ("shorttitle", "shortauthors", "affiliation", "keywords"):
+        if cfg.get(key):
+            lines.append(f"{key}: {y(cfg[key])}")
+    if cfg.get("latex_cite_method", "citeproc") == "natbib":
+        lines.append("natbib: true")
     lines += ["link-citations: true", f"crossref-lang: {cfg.get('crossref_lang', 'zh')}",
               "---", ""]
     return "\n".join(lines)
@@ -172,7 +177,7 @@ def main():
     print(f"源文件：{md}  ({len(md.read_text(encoding='utf-8'))} 字符)")
 
     base = [str(md), "--lua-filter", str(HERE / "crossref.lua"),
-            "--citeproc", "--dpi", str(cfg.get("dpi", 300)),
+            "--dpi", str(cfg.get("dpi", 300)),
             "--resource-path", f"{root}:{root / 'figures'}",
             "-M", f"crossref-lang={cfg.get('crossref_lang', 'zh')}"]
     if cfg.get("bibliography"):
@@ -185,7 +190,7 @@ def main():
     outputs = cfg.get("outputs", ["docx"])
     out_docx = build / "manuscript.docx"
     if not a.check and ("docx" in outputs or a.docx_only):
-        args = base + ["--reference-doc", str(root / cfg.get(
+        args = base + ["--citeproc", "--reference-doc", str(root / cfg.get(
             "reference_doc", "styles/reference.docx")), "-o", str(out_docx)]
         run_pandoc(pandoc, args, root)
         print(f"  → {out_docx}")
@@ -193,6 +198,12 @@ def main():
     if not a.check and ("tex" in outputs or a.tex):
         out_tex = build / "manuscript.tex"
         args = base + ["--standalone", "-t", "latex", "-o", str(out_tex)]
+        if cfg.get("latex_cite_method", "citeproc") == "natbib":
+            args += ["--natbib"]
+        else:
+            args += ["--citeproc"]
+        if cfg.get("latex_template"):
+            args += ["--template", str(root / cfg["latex_template"])]
         run_pandoc(pandoc, args, root)
         print(f"  → {out_tex}")
 

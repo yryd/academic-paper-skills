@@ -1,0 +1,21 @@
+% Pandoc 适配模板：Elsevier CAS 单栏（cas-sc.cls）
+% 用法：pandoc ... --template=pandoc-cas-sc.tex
+\documentclass[a4paper,fleqn]{cas-sc}
+$if(natbib)$\usepackage[$if(numbers)$numbers$else$authoryear$endif$,longnamesfirst]{natbib}$endif$
+$if(citeproc)$\usepackage[authoryear,longnamesfirst]{natbib}$endif$
+
+\begin{document}
+\shorttitle{$shorttitle$}
+\shortauthors{$shortauthors$}
+\title[mode=title]{$title$}
+$for(author)$\author[1]{$author$}$endfor$
+\affiliation[1]{organization={$affiliation$}}
+
+\begin{abstract}
+$abstract$
+\end{abstract}
+$if(keywords)$\begin{keywords}$for(keywords)$$keywords$\sep$endfor$\end{keywords}$endif$
+\maketitle
+$body$
+$if(natbib)$\bibliographystyle{elsarticle-harv}\bibliography{$bibliography$}$endif$
+\end{document}

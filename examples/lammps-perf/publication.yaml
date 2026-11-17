@@ -17,4 +17,9 @@ sections:
   - zh/07-references.md
 number_sections: true
 dpi: 300
-outputs: [docx]
+outputs: [docx, tex]
+latex_template: styles/els-cas/pandoc-cas-sc.tex
+latex_cite_method: citeproc
+affiliation: "示例单位"
+shorttitle: "LAMMPS 性能预测"
+shortauthors: "示例作者"
