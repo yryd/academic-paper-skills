@@ -1,12 +1,12 @@
-evidence_id,evidence_type,path_or_source,what_it_shows,claim_ids
-E01,data,benchmark/data/samples.jsonl,275 条作业样本：backend、ranks、atoms、tps、phases 分项,C2;C4;C5;C7;C8
-E02,data,benchmark/model/accuracy.json,模型精度：GPU 1.9%、跨器件 1.3%、盲测 15.2%,C3;C6;C9
-E03,data,benchmark/model/modeB.json,kspace rank 指数、rho、comm 指数,C1;C3
-E04,data,benchmark/model/gpu_bundle.json,GPU bundle 系数 r0/r1/d,C1;C3
-E05,data,benchmark/devices/devices.jsonl,六个器件的力计算速率与标称值,C9
-E06,derivation,benchmark/report/model.md,模型规格：三项公式、参数、精度与边界,C1;C10
-E07,derivation,benchmark/report/device-library.md,26 节推导：体系依赖、跨器件、失败尝试,C8;C10
-E08,figure,paper/figures/fig_data.csv,六张图的底层数据（相对速度、分项占比、盲测点）,C2;C4;C5;C7;C8
-E09,figure,paper/figures/fig1_model.png,三项分解与诊断跑流程示意,C1
-E10,data,benchmark/data/runs.jsonl,213 个作业台账（提交、节点、耗时）,C4
-E11,literature,references.bib,24 篇文献的书目记录（基准工具、自动调优、性能建模、PME、Kokkos、roofline）,C11
+evidence_id,evidence_type,path_or_source,what_it_shows,claim_ids,locator,check_note
+E01,data,benchmark/data/samples.jsonl,275 条作业样本：backend、ranks、atoms、tps、phases 分项,C2;C4;C5;C7;C8,,
+E02,data,benchmark/model/accuracy.json,模型精度：GPU 1.9%、跨器件 1.3%、盲测 15.2%,C3;C6;C9,accuracy.json 的 gpu/cross_device/cpu 字段,"读了精度字段与样本数；支持 1.9/1.3/14.4，不支持""全排序正确"""
+E03,data,benchmark/model/modeB.json,kspace rank 指数、rho、comm 指数,C1;C3,,
+E04,data,benchmark/model/gpu_bundle.json,GPU bundle 系数 r0/r1/d,C1;C3,,
+E05,data,benchmark/devices/devices.jsonl,六个器件的力计算速率与标称值,C9,,
+E06,derivation,benchmark/report/model.md,模型规格：三项公式、参数、精度与边界,C1;C10,model.md 第 2–4 节,读了公式、参数与边界；三项分解与适用范围已核
+E07,derivation,benchmark/report/device-library.md,26 节推导：体系依赖、跨器件、失败尝试,C8;C10,,
+E08,figure,paper/figures/fig_data.csv,六张图的底层数据（相对速度、分项占比、盲测点）,C2;C4;C5;C7;C8,fig_data.csv 各图行,核对了图 2/3/5/6 的数值与正文引用
+E09,figure,paper/figures/fig1_model.png,三项分解与诊断跑流程示意,C1,,
+E10,data,benchmark/data/runs.jsonl,213 个作业台账（提交、节点、耗时）,C4,,
+E11,literature,references.bib,24 篇文献的书目记录（基准工具、自动调优、性能建模、PME、Kokkos、roofline）,C11,,
