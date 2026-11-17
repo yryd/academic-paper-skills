@@ -39,6 +39,8 @@ def set_east_asia(style, font):
     rFonts.set(qn("w:eastAsia"), font)
     rFonts.set(qn("w:ascii"), LATIN)
     rFonts.set(qn("w:hAnsi"), LATIN)
+    for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+        rFonts.attrib.pop(qn("w:" + attr), None)
 
 
 def style_or_none(doc, name):
@@ -256,6 +258,16 @@ def main():
                 rf.set(qn("w:eastAsia"), CJK)
                 rf.set(qn("w:ascii"), LATIN)
                 rf.set(qn("w:hAnsi"), LATIN)
+                for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+                    rf.attrib.pop(qn("w:" + attr), None)
+
+    # 全局清掉主题字体，统一为 Times + 宋体
+    for st_el in styles_el.findall(qn("w:style")):
+        for rf in st_el.iter(qn("w:rFonts")):
+            for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+                rf.attrib.pop(qn("w:" + attr), None)
+            if rf.get(qn("w:eastAsia")) is None:
+                rf.set(qn("w:eastAsia"), CJK)
 
     doc.save(a.out)
     print(f"written: {a.out}")
