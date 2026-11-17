@@ -310,6 +310,25 @@ def main():
         def _sup(m):
             return "\\textsuperscript{" + "".join(sup[c] for c in m.group(0)) + "}"
         tex = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+", _sup, tex)
+        tex = re.sub(r"[\x80-\x9f]", "", tex)
+        def _strip_alt(t):
+            out, i = [], 0
+            while True:
+                j = t.find(",alt={", i)
+                if j < 0:
+                    out.append(t[i:]); break
+                out.append(t[i:j]); k = j + len(",alt="); depth = 0
+                while k < len(t):
+                    if t[k] == "{":
+                        depth += 1
+                    elif t[k] == "}":
+                        depth -= 1
+                        if depth == 0:
+                            k += 1; break
+                    k += 1
+                i = k
+            return "".join(out)
+        tex = _strip_alt(tex)
         if cfg.get("abstract_section"):
             tex = re.sub(r"\\section\*\{(摘要|Abstract)\}.*?(?=\\section)", "", tex, flags=re.S)
         out_tex.write_text(tex, encoding="utf-8")
