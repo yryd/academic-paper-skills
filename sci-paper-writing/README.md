@@ -49,6 +49,8 @@ sci-paper-writing/
 
 **L0–L5 证据阶梯**：单轨迹 → 收敛采样 → 参数敏感性 → 与实验定量对照 → 预测性验证 → 多尺度一致。`established` 不能配 `mechanism`。
 
+**符号可检查**：重复上标、单位指数、离子电荷、10 的幂由 `check_symbols.py` 拦截。
+
 **数字可追溯**：正文里的数值必须能在项目数据文件中找到；中英稿之间必须双向对齐。
 
 **领域硬约束**：方法可复现十项、单位换算、RDF 截断、MSD 维度、σ_NE 与集体电导方向、迁移数定义、三点温度不能声称 Arrhenius/VFT、与实验可比性五条。
@@ -61,6 +63,7 @@ python scripts/check_ledger.py --claims paper/claim-ledger.csv \
        --evidence research/evidence-registry.csv --root .
 python scripts/check_numbers.py paper/zh/*.md --data results --data simulation
 python scripts/lint_style.py paper/zh/*.md --lang zh
+python scripts/check_symbols.py paper/zh/*.md --lang zh
 ```
 
 脚本只做筛查；每条命中都要有取舍理由。

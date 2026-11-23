@@ -145,3 +145,18 @@ python scripts/lint_style.py paper/zh/*.md --lang zh --extra paper/banned.txt
 > 已完成 Results 1–2 的中文稿（`paper/zh/results.md`）。
 > 需确认 2 条：① CN 总和随盐浓度升高（5.07→5.95），我按"只报分项"处理；② EO8 的 τ_res 我取了 3.4 ns，notes 里另有一个 3.1，来源不明。
 > 已知不足：Fig 2 的误差棒还没有数据源，正文暂写"标准误 < 5%"，需要你提供或删掉该句。
+
+
+## 元信息与占位符（交付前必查）
+
+正文、图注、表注、SI 中都不得出现：
+
+- 版本与修订：「本版」「上一版」「修订说明」「本次更新」；
+- 写作过程：「上一轮讨论」「与作者确认」「根据审稿人意见」；
+- 占位符：「TODO」「XXX」「待核」；
+- 内部信息：`/home/...` 等本地路径、内部工具名；
+- 文档属性：Word 的作者、最后修改者、备注应为空。
+
+变更说明只写在 `paper/revision-log.md` 与给作者的交付消息里。
+
+脚本：`lint_style.py`（H1–H5）、`check_symbols.py`（S1–S8）、`docx_audit.py`（文档属性）。

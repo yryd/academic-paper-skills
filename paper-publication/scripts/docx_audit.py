@@ -104,6 +104,16 @@ def audit(path, cfg=None):
             break
     refs = sum(1 for t in texts[start:]
                if re.match(r"^[\[(]\d+[\])]\s*", t))
+    try:
+        core = z.read("docProps/core.xml").decode("utf-8", "ignore")
+        for tag, label in (("dc:creator", "作者"), ("cp:lastModifiedBy", "最后修改者"),
+                           ("dc:description", "备注")):
+            m = re.search(rf"<{tag}[^>]*>([^<]*)</{tag}>", core)
+            if m and m.group(1).strip():
+                warns.append(f"文档属性残留{label}：{m.group(1).strip()[:40]}")
+    except KeyError:
+        pass
+
     if "图 图" in text or "表 表" in text:
         problems.append("发现重复的图表前缀（如“图 图 1”）：检查源稿是否写成“图 @fig-x”")
     if refs == 0:
